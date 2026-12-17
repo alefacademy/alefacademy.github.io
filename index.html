@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>أكاديمية ألف | المنصة التعليمية</title>
 <meta name="description" content="منصة ألف التعليمية: تعليم القاعدة النورانية وتلقين القرآن الكريم">
-<link rel="icon" href="https://drive.google.com/uc?export=download&id=1Xeoo9_D_hOzLPTuUtnHLPlzOCls7ohZZ&format=png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
 <body style="margin:0;background:#EEEDF7">
 <p id="l" style="font-family:system-ui,sans-serif;text-align:center;margin-top:42vh;color:#514E9B;font-weight:700">جارٍ تحميل منصة ألف…</p>
@@ -14,7 +14,7 @@ var EXEC = 'https://script.google.com/macros/s/AKfycbzt5I_KzjFa_BsHI25JDRHoFODEh
 if (/[?&](verify|page)=/.test(location.search)) location.replace(EXEC + location.search);
 else fetch(EXEC + '?static=1', { credentials: 'omit' })
   .then(function (r) { if (!r.ok) throw 0; return r.text(); })
-  .then(function (h) { document.open(); document.write(h); document.close(); })
+  .then(function (h) { document.open(); document.write(h); document.close(); if (!document.querySelector('link[rel~=icon]')) { var l = document.createElement('link'); l.rel = 'icon'; l.type = 'image/svg+xml'; l.href = '/favicon.svg'; document.head.appendChild(l); } })
   .catch(function () { document.getElementById('l').innerHTML = 'تعذّر التحميل، تأكد من الإنترنت. <a href="">أعد المحاولة</a>'; });
 </script>
 </body>

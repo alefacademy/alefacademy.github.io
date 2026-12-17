@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><title>bridge</title><p style="font-family:sans-serif">جسر رفع الوسائط لمنصة ألف — لا تغلق النافذة أثناء الرفع</p>
+<script>
+var EXEC='https://script.google.com/macros/s/AKfycbzt5I_KzjFa_BsHI25JDRHoFODEhDm4JQe5StqklTd59Rwq8YEkFP23ruZ3g17SKBKS/exec';
+var OK=['https://elevenlabs.io'];
+window.addEventListener('message',function(e){
+  if(OK.indexOf(e.origin)<0||!e.data||e.data.kind!=='put')return;
+  var t=localStorage.getItem('alef_token');
+  fetch(EXEC,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({token:t,action:'media.put',payload:{name:e.data.name,mime:e.data.mime,b64:e.data.b64}})})
+  .then(function(r){return r.json()}).then(function(r){e.source.postMessage({kind:'done',name:e.data.name,r:r},e.origin)})
+  .catch(function(x){e.source.postMessage({kind:'done',name:e.data.name,r:{ok:false,error:String(x)}},e.origin)});
+});
+if(window.opener)window.opener.postMessage({kind:'ready'},'*');
+</script>

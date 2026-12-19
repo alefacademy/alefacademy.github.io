@@ -3,19 +3,329 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>أكاديمية ألف | المنصة التعليمية</title>
-<meta name="description" content="منصة ألف التعليمية: تعليم القاعدة النورانية وتلقين القرآن الكريم">
+<title>أكاديمية ألف | تعليم القاعدة النورانية عن بعد</title>
+<meta name="description" content="أكاديمية ألف: تعليم القاعدة النورانية وتلقين القرآن الكريم عن بعد، حصص فردية 20 دقيقة مع معلم مؤهل ومجاز، وتقرير متابعة كل أسبوع. جلسة تقييم مجانية.">
+<meta name="theme-color" content="#4E4A9E">
+<meta property="og:title" content="أكاديمية ألف | من أول حرف">
+<meta property="og:description" content="حصص فردية عن بعد لتأسيس القراءة الصحيحة للقرآن، وتقرير أسبوعي، وجلسة تقييم مجانية.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-</head>
-<body style="margin:0;background:#EEEDF7">
-<p id="l" style="font-family:system-ui,sans-serif;text-align:center;margin-top:42vh;color:#514E9B;font-weight:700">جارٍ تحميل منصة ألف…</p>
 <script>
+/* ===== موجّه المنصة: الزوار يشوفون الواجهة، وأصحاب الحسابات والروابط يدخلون المنصة مباشرة ===== */
 var EXEC = 'https://script.google.com/macros/s/AKfycbzt5I_KzjFa_BsHI25JDRHoFODEhDm4JQe5StqklTd59Rwq8YEkFP23ruZ3g17SKBKS/exec';
-if (/[?&](verify|page)=/.test(location.search)) location.replace(EXEC + location.search);
-else fetch(EXEC + '?static=1', { credentials: 'omit' })
-  .then(function (r) { if (!r.ok) throw 0; return r.text(); })
-  .then(function (h) { document.open(); document.write(h); document.close(); if (!document.querySelector('link[rel~=icon]')) { var l = document.createElement('link'); l.rel = 'icon'; l.type = 'image/svg+xml'; l.href = '/favicon.svg'; document.head.appendChild(l); } })
-  .catch(function () { document.getElementById('l').innerHTML = 'تعذّر التحميل، تأكد من الإنترنت. <a href="">أعد المحاولة</a>'; });
+var CK = 'alef_app_html';
+function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+function fetchApp() {
+  return fetch(EXEC + '?static=1', { credentials: 'omit' })
+    .then(function (r) { if (!r.ok) throw 0; return r.text(); })
+    .then(function (h) { ls(CK, h); return h; });
+}
+function writeApp(h) {
+  document.open(); document.write(h); document.close();
+  if (!document.querySelector('link[rel~=icon]')) { var l = document.createElement('link'); l.rel = 'icon'; l.type = 'image/svg+xml'; l.href = '/favicon.svg'; document.head.appendChild(l); }
+}
+function loadApp() {
+  var cached = ls(CK), net = fetchApp();
+  if (cached) { writeApp(cached); net.catch(function () {}); return; }
+  document.documentElement.classList.add('loading');
+  net.then(writeApp).catch(function () {
+    document.documentElement.classList.remove('loading');
+    alert('تعذّر فتح المنصة، تأكد من الإنترنت وحاول مرة ثانية.');
+  });
+}
+(function () {
+  var s = location.search;
+  if (/[?&](verify|page|media)=/.test(s)) { location.replace(EXEC + s); return; }
+  if (/[?&](join|activate|go|src)=/.test(s) || ls('alef_token') || location.hash === '#login') { window.__APP = 1; document.documentElement.className = 'app'; setTimeout(loadApp, 0); }
+})();
+</script>
+<style>
+@font-face{font-family:Alx;font-weight:800;font-display:swap;src:url(/fonts/alexandria-800.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:Alx;font-weight:800;font-display:swap;src:url(/fonts/alexandria-800-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Rdx;font-weight:400;font-display:swap;src:url(/fonts/readex-400.woff2) format('woff2')}
+@font-face{font-family:Rdx;font-weight:600;font-display:swap;src:url(/fonts/readex-600.woff2) format('woff2')}
+:root{--p:#4E4A9E;--p2:#6A66C4;--d:#2B2870;--t:#49B9BE;--y:#F7D21E;--bg:#FFFDF6;--soft:#F3F1FF;--ink:#24214F;--mut:#6B6894}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Rdx,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand,.big{font-family:Alx,Rdx,sans-serif;font-weight:800}
+a{color:inherit}
+.w{max-width:1180px;margin:auto;padding:0 20px}
+.app body>*{display:none!important}.app body::after{content:'جارٍ تحميل منصة ألف…';display:block;text-align:center;margin-top:42vh;color:#4E4A9E;font:600 18px Rdx,system-ui,sans-serif}
+.loading body{cursor:progress}
+.loading .bar-top{transform:scaleX(.85);transition:transform 6s cubic-bezier(.1,.7,.2,1)}
+.bar-top{position:fixed;top:0;right:0;left:0;height:4px;background:var(--y);transform-origin:right;transform:scaleX(0);z-index:50}
+/* الترويسة */
+header{position:sticky;top:0;z-index:20;background:rgba(255,253,246,.88);backdrop-filter:blur(10px);border-bottom:1px solid rgba(78,74,158,.1)}
+header .w{display:flex;align-items:center;gap:18px;min-height:70px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:22px;color:var(--p)}
+.brand img{height:44px}
+nav{display:flex;gap:20px;flex:1;justify-content:center}
+nav a{text-decoration:none;color:var(--mut);font-weight:600;font-size:15px}
+nav a:hover{color:var(--p)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font:600 16px Rdx,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.b-y{background:var(--y);color:var(--d);box-shadow:0 5px 0 #C9A90A}
+.b-p{background:var(--p);color:#fff;box-shadow:0 5px 0 var(--d)}
+.b-o{background:transparent;color:var(--p);box-shadow:inset 0 0 0 2px var(--p)}
+.b-w{background:#fff;color:var(--p);box-shadow:0 5px 0 rgba(0,0,0,.15)}
+/* البطل */
+.hero{position:relative;background:linear-gradient(160deg,var(--p2),var(--p) 60%,var(--d));color:#fff;padding:70px 0 140px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.12) 2px,transparent 2.5px);background-size:34px 34px}
+.hero .w{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center}
+.pill{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:6px 16px;border-radius:99px;font-size:14px}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--y);box-shadow:0 0 0 4px rgba(247,210,30,.3);animation:pulse 1.8s infinite}
+h1{font-size:clamp(38px,5.6vw,66px);line-height:1.15;margin:18px 0}
+h1 em{font-style:normal;color:var(--d);background:var(--y);padding:0 14px;border-radius:16px;display:inline-block;transform:rotate(-2deg)}
+.hero p{font-size:19px;opacity:.92;max-width:32em;margin:0}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.stage{position:relative;height:440px}
+.mascot{position:absolute;inset:0 0 0 0;margin:auto;width:260px;animation:float 4s ease-in-out infinite}
+.mascot .eye{animation:blink 5s infinite;transform-origin:center 190px}
+.mascot .arm-r{transform-origin:258px 150px;animation:wave 2.2s ease-in-out infinite}
+.fl{position:absolute;font-family:Alx;font-size:46px;color:#fff;opacity:.9;width:74px;height:74px;display:grid;place-items:center;border-radius:22px;animation:float 5s ease-in-out infinite}
+.fl.a{top:10px;right:10px;background:var(--t);transform:rotate(10deg)}
+.fl.b{top:150px;left:0;background:var(--y);color:var(--d);animation-delay:-1.5s}
+.fl.c{bottom:40px;right:30px;background:#F2789F;animation-delay:-3s}
+.wave{position:absolute;bottom:-1px;left:0;width:100%;height:90px}
+/* شريط الأرقام */
+.stats{position:relative;margin-top:-80px;z-index:2}
+.stats .w{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.stat{background:#fff;border-radius:24px;padding:22px;text-align:center;box-shadow:0 12px 30px rgba(43,40,112,.12);border-bottom:6px solid var(--t)}
+.stat:nth-child(2){border-color:var(--y)}.stat:nth-child(3){border-color:var(--p)}.stat:nth-child(4){border-color:#F2789F}
+.stat .big{display:block;font-size:40px;line-height:1.1;color:var(--p)}
+.stat span{color:var(--mut);font-size:15px}
+section{padding:90px 0}
+.kicker{color:var(--t);font-weight:600;font-size:15px;letter-spacing:.5px}
+h2{font-size:clamp(30px,3.8vw,44px);line-height:1.25;margin:6px 0 34px}
+/* الإعلانات */
+.ann{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.note{position:relative;padding:26px;border-radius:22px;background:#fff;box-shadow:0 8px 24px rgba(43,40,112,.08);transition:transform .2s}
+.note:hover{transform:rotate(-1deg) translateY(-4px)}
+.note:nth-child(1){background:#FFF6CC}.note:nth-child(2){background:#E2F6F7}.note:nth-child(3){background:var(--soft)}
+.note b{display:inline-block;font-size:13px;background:var(--p);color:#fff;padding:2px 12px;border-radius:99px;margin-bottom:10px}
+.note h3{margin:0 0 6px;font-size:22px}
+.note p{margin:0;color:var(--mut)}
+/* البرامج */
+.progs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.prog{border-radius:28px;padding:30px;color:#fff;position:relative;overflow:hidden;min-height:250px}
+.prog::after{content:attr(data-l);position:absolute;left:-10px;bottom:-40px;font:800 180px/1 Alx;opacity:.13}
+.prog:nth-child(1){background:var(--p)}.prog:nth-child(2){background:var(--t)}.prog:nth-child(3){background:#E9A800}
+.prog h3{font-size:26px;margin:0 0 10px}
+.prog p{margin:0;opacity:.95}
+/* الخطوات */
+.road{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;position:relative}
+.road::before{content:"";position:absolute;top:36px;right:12%;left:12%;border-top:4px dashed rgba(78,74,158,.25)}
+.step{position:relative;text-align:center;padding:0 8px}
+.step .n{width:72px;height:72px;margin:0 auto 14px;border-radius:24px;display:grid;place-items:center;font:800 30px Alx;background:var(--y);color:var(--d);box-shadow:0 6px 0 #C9A90A;transform:rotate(-6deg)}
+.step:nth-child(even) .n{transform:rotate(6deg);background:var(--t);color:#fff;box-shadow:0 6px 0 #2E8C90}
+.step h3{margin:0 0 4px;font-size:20px}
+.step p{margin:0;color:var(--mut);font-size:15px}
+/* شريط التقييم */
+.free{background:var(--y);border-radius:36px;padding:40px;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;position:relative;overflow:hidden}
+.free::before{content:"✓";position:absolute;left:30%;top:-40px;font:800 200px/1 Alx;color:rgba(43,40,112,.07)}
+.free h2{margin:0;color:var(--d)}
+.free p{margin:6px 0 0;color:#5C4E00}
+/* التقرير */
+.rep{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.phone{background:var(--d);border-radius:42px;padding:14px;max-width:360px;margin:auto;box-shadow:0 30px 60px rgba(43,40,112,.3);transform:rotate(3deg)}
+.screen{background:#fff;border-radius:30px;padding:22px}
+.row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #DDD9F3;font-size:15px}
+.sk{font-size:14px;margin-top:8px}
+.track{height:10px;border-radius:9px;background:var(--soft);margin:4px 0 8px;overflow:hidden}
+.track i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--t),var(--p2));width:0;transition:width 1.2s ease}
+.in .track i{width:var(--v)}
+.tiny{font-size:12px;color:var(--mut)}
+.ticks{list-style:none;padding:0;margin:20px 0 0}
+.ticks li{padding:6px 34px 6px 0;position:relative}
+.ticks li::before{content:"✓";position:absolute;right:0;top:6px;width:24px;height:24px;border-radius:8px;background:var(--t);color:#fff;display:grid;place-items:center;font-size:14px}
+/* الباقة */
+.pk{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center}
+.price{background:linear-gradient(160deg,var(--p2),var(--d));color:#fff;border-radius:34px;padding:34px;position:relative;box-shadow:0 24px 50px rgba(43,40,112,.3)}
+.price .tag{position:absolute;top:-16px;left:30px;background:var(--y);color:var(--d);padding:4px 16px;border-radius:99px;font-weight:600;font-size:14px;transform:rotate(-4deg)}
+.price .big{font-size:76px;line-height:1}
+.price ul{list-style:none;padding:0;margin:18px 0 26px}
+.price li{padding:5px 0}
+.price li::before{content:"★ ";color:var(--y)}
+.guard{display:flex;gap:18px;align-items:flex-start;background:#E2F6F7;border-radius:26px;padding:26px}
+.guard .ic{flex:none;width:60px;height:60px;border-radius:20px;background:var(--t);display:grid;place-items:center;color:#fff;font-size:30px}
+/* الأسئلة */
+.faq{max-width:820px;margin:auto}
+details{background:#fff;border-radius:20px;margin-bottom:12px;box-shadow:0 4px 14px rgba(43,40,112,.06);overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:20px 24px;font-weight:600;display:flex;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:800 24px/1 Alx;color:var(--p);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0;padding:0 24px 20px;color:var(--mut)}
+/* السياسات */
+.pol{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pol div{border:2px solid #E6E3FA;border-radius:22px;padding:24px;background:#fff}
+.pol h3{margin:0 0 6px;font-size:19px;color:var(--p)}
+.pol p{margin:0;color:var(--mut);font-size:15px}
+/* الختام */
+.end{background:var(--p);color:#fff;text-align:center;border-radius:40px 40px 0 0;padding:70px 20px 40px;position:relative;overflow:hidden}
+.end h2{margin:0 0 10px}
+.end .cta{justify-content:center}
+.end .links{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin-top:40px;opacity:.85;font-size:15px}
+.end .links a{text-decoration:none}
+.end small{display:block;margin-top:18px;opacity:.6}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
+.rv.in{opacity:1;transform:none}
+@keyframes float{50%{transform:translateY(-14px)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@keyframes wave{50%{transform:rotate(-14deg)}}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(247,210,30,0)}}
+@media (max-width:900px){
+ nav{display:none}
+ .hero{padding:40px 0 130px}.hero .w,.rep,.pk{grid-template-columns:1fr}
+ .stage{height:300px;order:-1}.mascot{width:180px}.fl{width:56px;height:56px;font-size:32px}
+ .stats .w,.road{grid-template-columns:repeat(2,1fr)}.road::before{display:none}
+ .ann,.progs,.pol{grid-template-columns:1fr}
+ section{padding:64px 0}
+ header .btn{min-height:42px;padding:0 16px;font-size:14px}.brand span{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+</style>
+</head>
+<body>
+<div class="bar-top"></div>
+<header><div class="w">
+ <a class="brand" href="#top"><img src="/logo.png" alt="أكاديمية ألف"><span></span></a>
+ <nav><a href="#programs">البرامج</a><a href="#how">كيف نبدأ</a><a href="#report">المتابعة</a><a href="#pricing">الباقة</a><a href="#faq">الأسئلة</a><a href="#policies">السياسات</a></nav>
+ <a class="btn b-o" href="#login" data-app>دخول</a>
+ <a class="btn b-p" href="/?join=1">سجّل الآن</a>
+</div></header>
+
+<div class="hero" id="top"><div class="w">
+ <div>
+  <span class="pill"><i></i> التسجيل مفتوح · جلسة التقييم مجانية</span>
+  <h1>ولدك يقرأ القرآن<br>صح، من <em>أول حرف</em></h1>
+  <p>تعليم القاعدة النورانية وتلقين القرآن الكريم عن بعد، بحصص فردية قصيرة مع معلم مؤهل ومجاز، وتقرير متابعة يوصلك كل أسبوع.</p>
+  <div class="cta"><a class="btn b-y" href="/?join=1">احجز جلسة التقييم المجانية</a><a class="btn b-w" href="#login" data-app>عندي حساب · دخول</a></div>
+ </div>
+ <div class="stage" aria-hidden="true">
+  <div class="fl a">أ</div><div class="fl b">ب</div><div class="fl c">ت</div>
+  <svg class="mascot" viewBox="0 0 330 520"><ellipse cx="165" cy="505" rx="105" ry="14" fill="rgba(0,0,0,.18)"/>
+   <path d="M70 150 Q30 120 40 60" stroke="#F7D21E" stroke-width="22" fill="none" stroke-linecap="round"/>
+   <g class="arm-r"><path d="M260 150 Q300 120 290 60" stroke="#F7D21E" stroke-width="22" fill="none" stroke-linecap="round"/></g>
+   <path d="M150 20 a62 62 0 1 0 70 70 a50 50 0 1 1 -70 -70z" fill="#49B9BE" transform="translate(-75 -5)"/>
+   <rect x="85" y="60" width="160" height="430" rx="80" fill="#F7D21E" stroke="#fff" stroke-width="9"/>
+   <rect x="100" y="80" width="40" height="380" rx="20" fill="rgba(255,255,255,.3)"/>
+   <g class="eye"><circle cx="135" cy="190" r="22" fill="#fff"/><circle cx="195" cy="190" r="22" fill="#fff"/><circle cx="138" cy="193" r="10" fill="#2B2870"/><circle cx="198" cy="193" r="10" fill="#2B2870"/></g>
+   <circle cx="112" cy="240" r="13" fill="#F2789F" opacity=".7"/><circle cx="218" cy="240" r="13" fill="#F2789F" opacity=".7"/>
+   <path d="M130 240 Q165 272 200 240" stroke="#2B2870" stroke-width="10" fill="none" stroke-linecap="round"/></svg>
+ </div>
+</div>
+<svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0 50 C240 100 480 0 720 40 S1200 90 1440 30 V90 H0Z" fill="#FFFDF6"/></svg>
+</div>
+
+<div class="stats"><div class="w">
+ <div class="stat rv"><b class="big" data-count="400">+400</b><span>مستفيد</span></div>
+ <div class="stat rv"><b class="big" data-count="10">+10</b><span>سنوات خبرة في تعليم القرآن</span></div>
+ <div class="stat rv"><b class="big">1:1</b><span>معلم مع كل طالب</span></div>
+ <div class="stat rv"><b class="big">20</b><span>دقيقة لكل حصة</span></div>
+</div></div>
+
+<section id="ads"><div class="w">
+ <div class="kicker">إعلانات ألف</div><h2>آخر الأخبار</h2>
+ <div class="ann">
+  <div class="note rv"><b>جديد</b><h3>منصة ألف التعليمية</h3><p>حساب لكل طالب: حصصه وتقدمه وتقاريره في مكان واحد.</p></div>
+  <div class="note rv"><b>مفتوح</b><h3>جلسة تقييم مجانية</h3><p>20 دقيقة يسمع فيها المعلم قراءة الطالب ويحدد من وين يبدأ.</p></div>
+  <div class="note rv"><b>قريبًا</b><h3>إجازة منتصف العام</h3><p>خلها بداية التأسيس بحصص قصيرة ما تاخذ من راحته.</p></div>
+ </div>
+</div></section>
+
+<section id="programs" style="padding-top:0"><div class="w">
+ <div class="kicker">برامجنا</div><h2>من الحرف الأول إلى الحفظ</h2>
+ <div class="progs">
+  <div class="prog rv" data-l="أ"><h3>القاعدة النورانية</h3><p>تأسيس القراءة الصحيحة: الحروف ومخارجها وحركاتها خطوة خطوة لين يقرأ بثقة.</p></div>
+  <div class="prog rv" data-l="ق"><h3>حفظ ومراجعة القرآن</h3><p>بعد التأسيس، يحفظ ويراجع مع معلمه بخطة تناسب مستواه.</p></div>
+  <div class="prog rv" data-l="ك"><h3>للكبار أيضًا</h3><p>نفس الحصص الفردية للكبار اللي يبون يصححون قراءتهم.</p></div>
+ </div>
+</div></section>
+
+<section id="how" style="background:var(--soft)"><div class="w">
+ <div class="kicker">كيف نبدأ؟</div><h2>أربع خطوات وتبدأ الرحلة</h2>
+ <div class="road">
+  <div class="step rv"><div class="n">1</div><h3>سجّل</h3><p>دقيقة واحدة من الجوال.</p></div>
+  <div class="step rv"><div class="n">2</div><h3>جلسة تقييم مجانية</h3><p>20 دقيقة نعرف فيها المستوى.</p></div>
+  <div class="step rv"><div class="n">3</div><h3>نربطك بمعلم</h3><p>مؤهل ومجاز ويناسب مستواه.</p></div>
+  <div class="step rv"><div class="n">4</div><h3>3 حصص بالأسبوع</h3><p>20 دقيقة، وتقرير كل أسبوع.</p></div>
+ </div>
+</div></section>
+
+<section style="padding-bottom:0"><div class="w">
+ <div class="free rv"><div><h2>جلسة التقييم مجانية، بدون أي التزام</h2><p>سجّل الحين، ونتواصل معك نحدد الموعد.</p></div><a class="btn b-p" href="/?join=1">احجز الحين</a></div>
+</div></section>
+
+<section id="report"><div class="w rep">
+ <div class="rv">
+  <div class="kicker">المتابعة</div><h2>تتابع ولدك<br>وأنت مطمّن</h2>
+  <p>وكل أسبوع، يوصلكم تقرير متابعة لتطور ابنكم خلال رحلته التعليمية.</p>
+  <ul class="ticks"><li>حضوره في الحصص</li><li>الدرس اللي وصل له</li><li>تقييم 5 مهارات</li><li>ملاحظة المعلم</li></ul>
+ </div>
+ <div class="phone rv"><div class="screen">
+  <div class="row"><b>التقرير الأسبوعي</b><span class="tiny">صورة توضيحية</span></div>
+  <div class="row"><span>الحضور</span><b>3 من 3</b></div>
+  <div class="row"><span>الدرس</span><b>الحروف المتحركة</b></div>
+  <div id="sk"></div>
+  <p class="tiny" style="margin:8px 0 0">ملاحظة المعلم: تحسّن واضح، نكمل التدريب.</p>
+ </div></div>
+</div></section>
+
+<section id="pricing" style="background:var(--soft)"><div class="w pk">
+ <div class="price rv">
+  <span class="tag">الاشتراك الشهري</span>
+  <div><span class="big">299</span> ريال / شهر</div>
+  <ul><li>12 حصة فردية بالشهر (3 بالأسبوع)</li><li>20 دقيقة لكل حصة</li><li>تقرير متابعة أسبوعي</li><li>حساب للطالب في منصة ألف</li></ul>
+  <a class="btn b-y" href="/?join=1">ابدأ بجلسة التقييم المجانية</a>
+ </div>
+ <div class="rv">
+  <div class="kicker">مطمّن من أول يوم</div><h2>ضمان استرداد كامل</h2>
+  <div class="guard"><div class="ic">↺</div><p style="margin:0">إذا اشتركتم وما ناسبتكم الطريقة خلال أول حصتين، نرجع لكم المبلغ كامل خلال 14 يوم عمل.</p></div>
+ </div>
+</div></section>
+
+<section id="faq"><div class="w">
+ <div class="kicker" style="text-align:center">أسئلة متكررة</div><h2 style="text-align:center">عندك سؤال؟</h2>
+ <div class="faq" id="fq"></div>
+</div></section>
+
+<section id="policies" style="padding-top:0"><div class="w">
+ <div class="kicker">السياسات</div><h2>بكل وضوح</h2>
+ <div class="pol">
+  <div class="rv"><h3>الاسترداد</h3><p>استرداد كامل إذا ما ناسبت الطريقة خلال أول حصتين، ويرجع المبلغ خلال 14 يوم عمل.</p></div>
+  <div class="rv"><h3>الغياب</h3><p>الطالب اللي ما يدخل الحصة يُحتسب غائب، والحصة ما تُعوَّض.</p></div>
+  <div class="rv"><h3>الخصوصية</h3><p>بيانات الطلاب للتعليم والمتابعة فقط. <a href="/?page=privacy">سياسة الخصوصية كاملة</a></p></div>
+ </div>
+</div></section>
+
+<footer class="end">
+ <h2>جاهز تبدأ من أول حرف؟</h2>
+ <p>سجّل ولدك اليوم، وجلسة التقييم علينا.</p>
+ <div class="cta"><a class="btn b-y" href="/?join=1">سجّل الآن</a><a class="btn b-w" href="#login" data-app>تسجيل الدخول</a></div>
+ <div class="links"><a href="https://www.tiktok.com/@academyatalef" rel="noopener">تيك توك</a><a href="https://www.instagram.com/academyatalef" rel="noopener">إنستقرام</a><a href="#pricing">الباقة</a><a href="#policies">السياسات</a></div>
+ <small>© 2026 أكاديمية ألف · تعليم القاعدة النورانية وتلقين القرآن الكريم</small>
+</footer>
+
+<script>
+if (!window.__APP) {
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-app]'); if (!a) return;
+    e.preventDefault(); history.replaceState(null, '', '/'); loadApp();
+  });
+  var sk = [['النطق', 85], ['المخارج', 70], ['الحركات', 90], ['الطلاقة', 60], ['الاستماع والتكرار', 75]];
+  document.getElementById('sk').innerHTML = sk.map(function (x) { return '<div class="sk">' + x[0] + '</div><div class="track"><i style="--v:' + x[1] + '%"></i></div>'; }).join('');
+  var fq = [['من أي عمر نبدأ؟', 'من عمر 3 سنوات، وعندنا حصص للكبار أيضًا.'], ['كيف تكون الحصة؟', 'حصة فردية عن بعد، المعلم مع الطالب لحاله، مدتها 20 دقيقة.'], ['كم حصة بالأسبوع؟', '3 حصص بالأسبوع، يعني 12 حصة بالشهر.'], ['وش يصير في جلسة التقييم؟', 'المعلم يسمع قراءة الطالب 20 دقيقة ويحدد مستواه ومن وين نبدأ، وهي مجانية.'], ['كيف أتابع ولدي؟', 'يوصلكم تقرير متابعة كل أسبوع، وتقدرون تدخلون المنصة وتشوفون تقدمه.'], ['كيف أدفع؟', 'بعد جلسة التقييم نرسل لكم طريقة الدفع على واتساب.'], ['إذا غاب ولدي عن الحصة؟', 'الطالب اللي ما يدخل الحصة يُحتسب غائب، والحصة ما تُعوَّض.']];
+  document.getElementById('fq').innerHTML = fq.map(function (x) { return '<details><summary>' + x[0] + '</summary><p>' + x[1] + '</p></details>'; }).join('');
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }); }, { threshold: .15 }) : null;
+  document.querySelectorAll('.rv,.phone').forEach(function (el) { io ? io.observe(el) : el.classList.add('in'); });
+  document.querySelectorAll('[data-count]').forEach(function (el) {
+    var n = +el.dataset.count, t0; function f(t) { t0 = t0 || t; var k = Math.min(1, (t - t0) / 1200); el.textContent = '+' + Math.round(n * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); }
+    requestAnimationFrame(f);
+  });
+  setTimeout(function () { fetchApp().catch(function () {}); }, 2500);
+}
 </script>
 </body>
 </html>
